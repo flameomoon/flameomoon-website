@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SideNav } from "@/components/layout/SideNav";
 import { fontVariables } from "@/config/fonts";
 import { site } from "@/config/site";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <SideNav />
         <Header />
         <main id="main">{children}</main>
         <Footer />

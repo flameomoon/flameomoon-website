@@ -19,6 +19,8 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+  /* Leaves room for the fixed side navigation on desktop (0 on phones and tablets). */
+  padding-left: var(--sidenav-width);
 }
 
 h1,

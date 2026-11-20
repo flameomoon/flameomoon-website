@@ -14,6 +14,7 @@ export const site = {
     "Web design, web development, mobile apps and SEO for small and local businesses in Orange County, Los Angeles and the Inland Empire.",
 
   nav: [
+    { label: "Home", href: "/#hero" },
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
     { label: "Process", href: "/#process" },

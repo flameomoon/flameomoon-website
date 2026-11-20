@@ -13,7 +13,7 @@ import { MenuOverlay } from "./MenuOverlay";
 
 /**
  * Sticky header. On phones and tablets it shows the "Start a project" button and a menu button.
- * From desktop width the menu button is replaced by the horizontal navigation.
+ * From desktop width the menu button disappears and the side navigation (SideNav) takes over.
  * The small logo appears only after the hero (which carries a large logo) scrolls out of view.
  */
 export function Header() {
@@ -50,13 +50,6 @@ export function Header() {
             <Logo variant="header" />
           </Link>
 
-          <nav className={styles.nav} aria-label="Main">
-            {site.nav.map((item) => (
-              <Link key={item.href} href={item.href} className={styles.navLink}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
 
           <div className={styles.spacer} />
 
