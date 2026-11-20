@@ -1,0 +1,37 @@
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.header {
+  width: var(--logo-header-width);
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.hero {
+  width: 6rem;
+  height: 6rem;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .hero {
+    width: 10rem;
+    height: 10rem;
+  }
+}

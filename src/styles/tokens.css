@@ -1,0 +1,92 @@
+/*
+  Design tokens: the single source of truth for the look of the site.
+
+  When the brand designer delivers colors, type or spacing, change them here
+  (and the font files in src/config/fonts.ts). Components only use these
+  variables, so nothing else needs to change.
+*/
+
+:root {
+  /* Color roles. Components use roles, never raw hex values. */
+  --color-bg: #0e0e0e;
+  --color-surface: #161616;
+  --color-surface-raised: #1b1b1b;
+  --color-border: #2a2a2a;
+  --color-border-strong: #555555;
+  --color-text: #f2f2f2;
+  --color-text-muted: #a3a3a3;
+  --color-accent: #ff6a1a; /* orange for now, pending brand guidelines */
+  --color-on-accent: #0e0e0e; /* text color placed on top of the accent */
+  --color-focus: var(--color-accent);
+
+  /* Type families (the fonts themselves load in src/config/fonts.ts). */
+  --font-display: var(--font-display-loaded), system-ui, sans-serif;
+  --font-body: var(--font-body-loaded), system-ui, sans-serif;
+
+  /* Type scale. Fluid values grow from phone to desktop. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); /* section headings */
+  --text-tagline: clamp(1.625rem, 1.3rem + 1.4vw, 2.75rem); /* hero tagline */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-body: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-tight: -0.01em;
+  --tracking-label: 0.12em;
+
+  /* Spacing scale (1 unit = 0.25rem). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Layout */
+  --gutter: 1rem;
+  --container-max: 70rem; /* 1120px of content */
+  --tap-min: 2.75rem; /* 44px minimum touch target */
+  --header-height: 4rem;
+  --logo-header-width: 6rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 200ms;
+}
+
+/* Tablet and up */
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+    --header-height: 4.5rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 68.75rem) {
+  :root {
+    --header-height: 5rem;
+  }
+}

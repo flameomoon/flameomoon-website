@@ -1,0 +1,26 @@
+.section {
+  padding-block: var(--space-10);
+}
+
+.bordered {
+  border-top: 1px solid var(--color-border);
+}
+
+.raised {
+  background: var(--color-surface);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 68.75rem) {
+  .section {
+    padding-block: var(--space-16);
+  }
+}
