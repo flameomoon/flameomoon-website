@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/config/site";
+import { footer } from "@/content/home";
 import styles from "./Footer.module.css";
 
 /** Site footer: logo, page links, social and profile links, contact details and legal line. */
@@ -15,9 +16,10 @@ export function Footer() {
       <Container className={styles.inner}>
         <div className={styles.brand}>
           <Logo variant="header" />
+          <p className={styles.agencyLine}>{footer.agencyLine}</p>
         </div>
 
-        <nav aria-label="Footer" className={styles.column}>
+        <nav aria-label="Footer" className={styles.pages}>
           {site.nav.map((item) => (
             <Link key={item.href} href={item.href} className={styles.link}>
               {item.label}
@@ -25,7 +27,7 @@ export function Footer() {
           ))}
         </nav>
 
-        <div className={styles.column}>
+        <div className={styles.external}>
           {externalLinks.map((item) => (
             <a
               key={item.href}
@@ -54,9 +56,16 @@ export function Footer() {
           </div>
         )}
 
-        {/* TODO: add a Privacy link once the privacy policy page exists. */}
         <p className={styles.legal}>
           © {year} {site.name}
+          {site.privacyHref && (
+            <>
+              {" · "}
+              <Link href={site.privacyHref} className={styles.legalLink}>
+                Privacy
+              </Link>
+            </>
+          )}
         </p>
       </Container>
     </footer>

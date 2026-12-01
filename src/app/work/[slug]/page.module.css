@@ -1,0 +1,258 @@
+.page {
+  padding-block: var(--space-2) var(--space-10);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-accent);
+}
+
+.cover {
+  position: relative;
+  height: 13.75rem;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.cover img,
+.image img {
+  object-fit: cover;
+}
+
+.fill {
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.eyebrow {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.summary {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.live {
+  color: var(--color-accent);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.resultLabel {
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.resultText {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.textSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-8);
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+}
+
+.sectionText {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+}
+
+.images {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-8);
+}
+
+.image {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+}
+
+.closingTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+.closingText {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.closingButton {
+  margin-top: var(--space-1);
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 5.5rem;
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+}
+
+.nextText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nextName {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.nextArrow {
+  flex: none;
+  color: var(--color-accent);
+  transition: transform var(--duration) var(--ease);
+}
+
+.next:hover .nextArrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 47.99rem) {
+  .closingButton {
+    width: 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .cover {
+    height: 22rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .image {
+    height: 18rem;
+  }
+
+  .closing {
+    align-items: flex-start;
+    padding: var(--space-10);
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .page {
+    padding-bottom: var(--space-16);
+  }
+
+  .cover {
+    height: 30rem;
+  }
+}

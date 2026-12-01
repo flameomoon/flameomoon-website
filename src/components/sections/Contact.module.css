@@ -1,0 +1,167 @@
+.section {
+  padding-block: var(--space-10);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 26rem;
+  color: var(--color-text-muted);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.button {
+  min-height: 3.25rem;
+  font-weight: var(--weight-medium);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field,
+.full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-base); /* 16px keeps phones from zooming in */
+  transition: border-color var(--duration) var(--ease);
+}
+
+.input {
+  height: 3rem;
+  padding: 0 0.875rem;
+}
+
+.textarea {
+  min-height: 7.5rem;
+  padding: var(--space-3) 0.875rem;
+  resize: vertical;
+}
+
+.input:hover,
+.textarea:hover {
+  border-color: var(--color-text-muted);
+}
+
+.input:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 0;
+}
+
+.submit {
+  margin-top: var(--space-1);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Phones: full-width send button. */
+@media (max-width: 47.99rem) {
+  .submit {
+    width: 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-10);
+  }
+
+  .buttons {
+    display: flex;
+  }
+
+  .button {
+    min-width: 10rem;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .submit {
+    align-self: flex-start;
+    min-width: 12.5rem;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .inner {
+    gap: var(--space-16);
+  }
+
+  .intro {
+    gap: var(--space-5);
+  }
+
+  .text {
+    font-size: var(--text-lg);
+  }
+}

@@ -1,0 +1,121 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 23.75rem;
+  padding: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Dark gradient at the bottom so the text stays readable over any cover. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(14 14 14 / 0.92) 0%, rgb(14 14 14 / 0) 55%);
+  pointer-events: none;
+}
+
+.cover {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.card:hover .cover {
+  transform: scale(1.03);
+}
+
+.coverLabel {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid rgb(242 242 242 / 0.4);
+  border-radius: var(--radius-full);
+  background: rgb(14 14 14 / 0.4);
+  font-size: var(--text-xs);
+}
+
+.number {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.client {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+.result {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.arrow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transition: transform var(--duration) var(--ease);
+}
+
+.card:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (min-width: 68.75rem) {
+  .card {
+    height: 27.5rem;
+    padding: var(--space-5);
+  }
+}

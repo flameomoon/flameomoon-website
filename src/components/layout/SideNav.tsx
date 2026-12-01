@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 import styles from "./SideNav.module.css";
 
 const idFromHref = (href: string) => href.split("#")[1] ?? "";
+const items = [site.home, ...site.nav];
 
 /**
  * Fixed side navigation for desktop (hidden below 68.75rem, where the header menu is used).
@@ -21,7 +22,7 @@ export function SideNav() {
       setActiveId("");
       return;
     }
-    const sections = site.nav
+    const sections = items
       .map((item) => document.getElementById(idFromHref(item.href)))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
@@ -43,7 +44,7 @@ export function SideNav() {
   return (
     <nav className={styles.sideNav} aria-label="Page sections">
       <ul className={styles.list}>
-        {site.nav.map((item) => {
+        {items.map((item) => {
           const active = idFromHref(item.href) === activeId;
           return (
             <li key={item.href}>

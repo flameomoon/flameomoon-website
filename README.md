@@ -31,14 +31,14 @@ Components use design tokens (`var(--color-accent)` and so on), never raw colors
 
 - `components/ui`: Container, Section and SectionHeading, Button (link or button, three looks, two sizes), StartProjectButton, icons.
 - `components/layout`: Header (with menu), MenuOverlay, Footer.
-- `components/sections`: one component per page section (Hero so far).
+- `components/sections`: one component per page section.
 - `components/brand`: Logo.
 
 ## Status
 
-Built: project foundation, design tokens, header with full-screen menu, footer, hero.
+Built: project foundation, design tokens, header with full-screen menu, desktop side navigation, footer, and every home page section from the wireframes (hero, Trusted by, Selected work carousel, Services accordion, Process, About and team, Testimonials, Contact form), plus case study pages at `/work/<slug>`.
 
-Still to build, in order: Trusted by, Selected work (cards, then case study pages), Services, Process, About, Testimonials, Contact form, Google Tag Manager and Search Console setup, privacy page.
+Still to do: real content for every bracketed placeholder, sending the contact form, Google Tag Manager and Search Console setup, privacy page.
 
 ## Notes
 

@@ -1,0 +1,37 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 9.375rem;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.quote {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.who {
+  font-size: var(--text-sm);
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+}
+
+.company {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 68.75rem) {
+  .card {
+    min-height: 11.25rem;
+    padding: var(--space-6);
+  }
+}

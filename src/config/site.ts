@@ -13,8 +13,8 @@ export const site = {
   description:
     "Web design, web development, mobile apps and SEO for small and local businesses in Orange County, Los Angeles and the Inland Empire.",
 
+  /** Page sections, used by the menu, the footer and (with Home first) the desktop side navigation. */
   nav: [
-    { label: "Home", href: "/#hero" },
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
     { label: "Process", href: "/#process" },
@@ -22,9 +22,11 @@ export const site = {
     { label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
 
+  home: { label: "Home", href: "/#hero" } satisfies NavItem,
+
   contact: {
-    email: "", // TODO: real email address
-    phone: "", // TODO: real phone number
+    email: "", // TODO: real email address (shows "Email us" buttons and the footer link)
+    phone: "", // TODO: real phone number (shows "Call us" buttons and the footer number)
   },
 
   // Personal profile link, required at launch.
@@ -32,4 +34,7 @@ export const site = {
 
   // TODO: add social profiles as { label, href } once they exist.
   social: [] as NavItem[],
+
+  // TODO: set to "/privacy" once the privacy page exists.
+  privacyHref: "",
 };
