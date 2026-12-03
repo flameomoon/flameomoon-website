@@ -5,7 +5,13 @@ import styles from "./Contact.module.css";
 import { ContactForm } from "./ContactForm";
 
 type ContactProps = {
-  content: { title: string; intro: string; submitLabel: string };
+  content: {
+    title: string;
+    intro: string;
+    nextStepsTitle: string;
+    nextSteps: { name: string; text: string }[];
+    submitLabel: string;
+  };
 };
 
 /**
@@ -23,6 +29,16 @@ export function Contact({ content }: ContactProps) {
             {content.title}
           </h2>
           <p className={styles.text}>{content.intro}</p>
+          <div className={styles.next}>
+            <h3 className={styles.nextTitle}>{content.nextStepsTitle}</h3>
+            <ol className={styles.nextList}>
+              {content.nextSteps.map((step) => (
+                <li key={step.name}>
+                  <span className={styles.nextName}>{step.name}.</span> {step.text}
+                </li>
+              ))}
+            </ol>
+          </div>
           {(phone || email) && (
             <div className={styles.buttons}>
               {phone && (

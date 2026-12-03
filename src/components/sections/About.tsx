@@ -7,30 +7,28 @@ import styles from "./About.module.css";
 type AboutProps = {
   title: string;
   story: string;
-  team: TeamMember[];
+  founder: TeamMember;
 };
 
-/** A short story followed by the team: two columns on phones, four from tablet width. */
-export function About({ title, story, team }: AboutProps) {
+/** A short story followed by the founder card. */
+export function About({ title, story, founder }: AboutProps) {
   return (
     <Section id="about" labelledBy="about-title">
       <SectionHeading id="about-title">{title}</SectionHeading>
       <p className={styles.story}>{story}</p>
-      <ul className={styles.team} aria-label="Team">
-        {team.map((member, i) => (
-          <li key={i} className={styles.member}>
-            <div className={styles.photo}>
-              {member.photo ? (
-                <Image src={member.photo} alt="" fill sizes="(min-width: 48rem) 16rem, 45vw" />
-              ) : (
-                <Placeholder label="Photo" className={styles.photoPlaceholder} />
-              )}
-            </div>
-            <p className={styles.name}>{member.name}</p>
-            <p className={styles.role}>{member.role}</p>
-          </li>
-        ))}
-      </ul>
+      <figure className={styles.founder}>
+        <div className={styles.photo}>
+          {founder.photo ? (
+            <Image src={founder.photo} alt={founder.name} fill sizes="16rem" />
+          ) : (
+            <Placeholder label="Photo" className={styles.photoPlaceholder} />
+          )}
+        </div>
+        <figcaption className={styles.member}>
+          <span className={styles.name}>{founder.name}</span>
+          <span className={styles.role}>{founder.role}</span>
+        </figcaption>
+      </figure>
     </Section>
   );
 }

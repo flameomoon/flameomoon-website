@@ -1,4 +1,7 @@
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: flex;
   align-items: center;
   min-height: 36rem;
@@ -29,6 +32,13 @@
   text-wrap: balance;
 }
 
+.subline {
+  max-width: 36rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  text-wrap: pretty;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -55,5 +65,96 @@
 
   .brand {
     gap: var(--space-12);
+  }
+}
+
+/*
+  Topographic texture: one layer of contour lines that drifts slowly sideways.
+  The lines are a seamless tile used as a mask, so the color comes from the
+  gradient behind them (orange to periwinkle). The whole layer then fades out
+  to the page color with a radial mask, so it only shows on one side of the hero.
+
+  Tune it here:
+  --topo-opacity  how strong the lines are
+  --topo-fade     where the lines show and how they fade (radial mask)
+  --topo-tile-w/h size of the repeating tile (2:1)
+*/
+.topo {
+  --topo-tile-w: 38.75rem; /* 620px */
+  --topo-tile-h: 19.375rem;
+  --topo-opacity: 0.72;
+  --topo-fade: radial-gradient(
+    ellipse 110% 52% at 72% 74%,
+    #000 0%,
+    rgb(0 0 0 / 0.6) 45%,
+    transparent 82%
+  );
+  --topo-gradient: linear-gradient(
+    120deg,
+    var(--color-topo-start) 35%,
+    var(--color-topo-end) 85%
+  );
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: var(--topo-fade);
+  mask-image: var(--topo-fade);
+}
+
+.topo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--topo-opacity);
+  background: var(--topo-gradient);
+  -webkit-mask-image: url("../../assets/topo-lines.svg");
+  mask-image: url("../../assets/topo-lines.svg");
+  -webkit-mask-size: var(--topo-tile-w) var(--topo-tile-h);
+  mask-size: var(--topo-tile-w) var(--topo-tile-h);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  animation: topo-drift 160s linear infinite;
+}
+
+@keyframes topo-drift {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: calc(var(--topo-tile-w) * -1) 0;
+    mask-position: calc(var(--topo-tile-w) * -1) 0;
+  }
+}
+
+/* Tablet and desktop: the lines sit to the right of the tagline. */
+@media (min-width: 48rem) {
+  .topo {
+    --topo-tile-w: 61.25rem; /* 980px */
+    --topo-tile-h: 30.625rem;
+    --topo-fade: radial-gradient(
+      ellipse 60% 75% at 74% 50%,
+      #000 0%,
+      rgb(0 0 0 / 0.6) 45%,
+      transparent 80%
+    );
+    --topo-gradient: linear-gradient(
+      105deg,
+      var(--color-topo-start) 42%,
+      var(--color-topo-end) 88%
+    );
+  }
+}
+
+/*
+  Reduced motion: hold the texture still. (base.css shortens every animation
+  for these visitors, which would make an endless drift flicker, so the
+  animation is removed here instead.)
+*/
+@media (prefers-reduced-motion: reduce) {
+  .topo::before {
+    animation-name: none;
   }
 }

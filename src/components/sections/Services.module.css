@@ -157,3 +157,23 @@
     margin-top: var(--space-2);
   }
 }
+
+/* Specialties strip under the heading: "Custom websites · Web apps · …" */
+.specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: calc(var(--space-2) * -1) 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.specialties li + li::before {
+  content: "·";
+  margin-right: var(--space-3);
+  color: var(--color-accent);
+}

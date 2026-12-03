@@ -1,4 +1,4 @@
-# Flameomoon website
+# FlameoMoon website
 
 Marketing site for a web agency serving small and local businesses in Orange County, Los Angeles and the Inland Empire. Built mobile first with Next.js and TypeScript. Planned domain: flameomoon.io. Planned hosting: Cloudflare.
 

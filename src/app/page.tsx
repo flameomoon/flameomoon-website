@@ -22,11 +22,11 @@ export default function HomePage() {
   return (
     <>
       <Hero content={hero} />
-      <TrustedBy content={trustedBy} />
+      {trustedBy.clients.length > 0 && <TrustedBy content={trustedBy} />}
       <SelectedWork title={work.title} studies={caseStudies} />
-      <Services title={services.title} items={services.items} />
+      <Services title={services.title} specialties={services.specialties} items={services.items} />
       <Process title={process.title} steps={process.steps} />
-      <About title={about.title} story={about.story} team={about.team} />
+      <About title={about.title} story={about.story} founder={about.founder} />
       <Testimonials title={testimonials.title} items={testimonials.items} />
       <Contact content={contact} />
     </>

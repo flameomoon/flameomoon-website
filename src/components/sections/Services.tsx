@@ -9,6 +9,8 @@ import styles from "./Services.module.css";
 
 type ServicesProps = {
   title: string;
+  /** Short list of specialties shown under the heading. */
+  specialties?: string[];
   items: Service[];
 };
 
@@ -16,13 +18,20 @@ type ServicesProps = {
  * Services. Phones and tablets: an accordion with one item open at a time.
  * Desktop: the same items as a list, with the open one shown in a panel beside it.
  */
-export function Services({ title, items }: ServicesProps) {
+export function Services({ title, specialties = [], items }: ServicesProps) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 
   return (
     <Section id="services" labelledBy="services-title">
       <SectionHeading id="services-title">{title}</SectionHeading>
+      {specialties.length > 0 && (
+        <ul className={styles.specialties} aria-label="Specialties">
+          {specialties.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      )}
 
       <div className={styles.list}>
         {items.map((service, i) => {

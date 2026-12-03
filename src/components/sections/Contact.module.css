@@ -28,6 +28,39 @@
   color: var(--color-text-muted);
 }
 
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 28rem;
+}
+
+.nextTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.nextList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.nextList li::marker {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.nextName {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
 .buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

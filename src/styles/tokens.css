@@ -20,6 +20,10 @@
   --color-on-accent: #0e0e0e; /* text color placed on top of the accent */
   --color-focus: var(--color-accent);
 
+  /* Topographic texture in the hero: contour lines shade from start to end. */
+  --color-topo-start: #ff5a00;
+  --color-topo-end: #84a4fa;
+
   /* Type families (the fonts themselves load in src/config/fonts.ts). */
   --font-display: var(--font-display-loaded), system-ui, sans-serif;
   --font-body: var(--font-body-loaded), system-ui, sans-serif;

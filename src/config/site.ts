@@ -6,12 +6,10 @@
 export type NavItem = { label: string; href: string };
 
 export const site = {
-  // TODO: confirm the final agency name with the brand designer.
-  name: "Flameomoon",
+  name: "FlameoMoon",
   url: "https://flameomoon.io",
-  // TODO: confirm wording. Built from the agreed services and service area.
   description:
-    "Web design, web development, mobile apps and SEO for small and local businesses in Orange County, Los Angeles and the Inland Empire.",
+    "FlameoMoon is a web agency building custom websites, mobile apps and SaaS products for local and growing businesses in Orange County, Los Angeles and the Inland Empire.",
 
   /** Page sections, used by the menu, the footer and (with Home first) the desktop side navigation. */
   nav: [
@@ -25,15 +23,14 @@ export const site = {
   home: { label: "Home", href: "/#hero" } satisfies NavItem,
 
   contact: {
-    email: "", // TODO: real email address (shows "Email us" buttons and the footer link)
-    phone: "", // TODO: real phone number (shows "Call us" buttons and the footer number)
+    email: "flameomoonstudios@gmail.com",
+    phone: "714-880-2608",
   },
 
   // Personal profile link, required at launch.
   profile: { label: "Profile · mayra.fyi", href: "https://www.mayra.fyi" },
 
-  // TODO: add social profiles as { label, href } once they exist.
-  social: [] as NavItem[],
+  social: [{ label: "Instagram", href: "https://www.instagram.com/flameomoon.io" }] as NavItem[],
 
   // TODO: set to "/privacy" once the privacy page exists.
   privacyHref: "",
