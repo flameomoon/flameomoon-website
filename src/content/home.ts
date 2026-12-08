@@ -11,6 +11,10 @@ export const hero = {
     "Custom websites, apps and SaaS products for local and growing businesses in Orange County, LA and the Inland Empire.",
   primaryCta: { label: "Start a project", href: "/#contact" } satisfies Cta,
   secondaryCta: { label: "See our work", href: "/#work" } satisfies Cta,
+  /** Shown as a row of labels across the hero. */
+  services: ["Websites", "Web apps", "Mobile apps", "SaaS products"],
+  /** The giant word at the bottom of the hero. */
+  wordmark: "FlameoMoon",
 };
 
 /* ---------- Trusted by ---------- */
@@ -21,10 +25,14 @@ export type ClientLogo = {
   logo?: string;
 };
 
-// TODO: add up to six real client logos. The section stays hidden while this list is empty.
+// Names show as text. Add a `logo` path only for logos you have permission to use.
 export const trustedBy = {
-  title: "Trusted by",
-  clients: [] as ClientLogo[],
+  title: "Experience with teams at",
+  clients: [{ name: "Nike" }, { name: "Apple" }, { name: "Micron" }] as ClientLogo[],
+  caption:
+    "Ten years designing and building for some of the biggest brands around. Now that same craft goes to local and growing businesses.",
+  /** Last card in the row: an invitation that links to the contact form. */
+  invite: { label: "Your business", href: "/#contact" } satisfies Cta,
 };
 
 /* ---------- Selected work and case studies ---------- */
@@ -88,8 +96,6 @@ export type Service = {
 
 export const services = {
   title: "Services",
-  /** Short strip of specialties shown under the heading. */
-  specialties: ["Custom websites", "Web apps", "Mobile apps", "SaaS"],
   items: [
     {
       name: "Websites",
@@ -129,7 +135,14 @@ export const services = {
 /* ---------- Process ---------- */
 
 export const process = {
-  title: "Process",
+  title: "Our approach",
+  /** Big statement in the approach card. The accent part shows in periwinkle. */
+  statement: {
+    lead: "Custom design and solid engineering,",
+    accent: "with a fixed quote and no surprises.",
+  },
+  /** Small line in the card's lower left corner. */
+  note: "If anything changes along the way, we talk it through with you first.",
   steps: [
     {
       name: "Discover",
@@ -160,25 +173,84 @@ export const about = {
     "FlameoMoon officially opened in 2026, but the work behind it goes back a decade. Founder Mayra has spent the last 10 years in design and creative tech, working with tech giants like Nike, Apple and Micron and shaping products from first sketch to shipped code. Along the way, she saw that local and growing businesses deserve the same care and craft as the big brands, and they rarely get it. She started FlameoMoon to change that. Every project gets custom design, solid engineering and a team that genuinely cares how it turns out.",
   // TODO: add the founder photo to /public and set photo (for example "/team/mayra.jpg").
   founder: { name: "Mayra", role: "Founder, Design and Engineering" } satisfies TeamMember,
+  /** Text link under the story. */
+  link: { label: "More about Mayra", href: "https://www.mayra.fyi" } satisfies Cta,
 };
 
 /* ---------- Testimonials ---------- */
 
 export type Testimonial = { quote: string; name: string; company: string };
 
-// Real quotes only. Placeholders until clients approve their words.
+// Real quotes only. The section stays hidden while this list is empty.
+// TODO: add quotes once clients approve their words, for example
+// { quote: "…", name: "Jane Doe", company: "Acme Bakery" }.
 export const testimonials = {
   title: "Testimonials",
-  items: Array.from(
-    { length: 3 },
-    (): Testimonial => ({ quote: "[Client quote]", name: "[Client name]", company: "[Company]" }),
-  ),
+  items: [] as Testimonial[],
+};
+
+/* ---------- FAQ ---------- */
+
+export type FaqItem = { question: string; answer: string };
+
+// DRAFT: written from what we know so far (fixed quotes, the process, care plans,
+// service area). Review each answer before launch and add or cut questions freely.
+export const faq = {
+  title: "FAQ",
+  /** Big heading beside the questions. The accent part shows in periwinkle. */
+  heading: { lead: "Good questions,", accent: "straight answers." },
+  intro: "Don't see yours here? Ask us directly and Mayra will get back to you.",
+  items: [
+    {
+      question: "How much does a project cost?",
+      answer:
+        "Every project gets a fixed quote, based on what you need. After a short intro call, you'll get a clear scope, timeline and price, so you know the full cost before any work starts.",
+    },
+    {
+      question: "What if something changes during the project?",
+      answer:
+        "If something unexpected comes up, we talk it through with you before anything changes. Nothing is added to your project or your bill without your OK.",
+    },
+    {
+      question: "How long does it take?",
+      answer:
+        "It depends on the size of the project. Your quote includes a clear timeline, and you'll see progress and real designs along the way, not just at the end.",
+    },
+    {
+      question: "Can you work with my existing website or brand?",
+      answer:
+        "Yes. We can redesign or rebuild a site you already have, and work with your existing logo, colors and brand guidelines.",
+    },
+    {
+      question: "Do you build apps for both iPhone and Android?",
+      answer:
+        "Yes. We design and build iOS and Android apps, and handle the App Store and Google Play launch for you.",
+    },
+    {
+      question: "What happens after launch?",
+      answer:
+        "We make sure everything works on day one. After that, an optional care plan covers hosting, monthly content edits and a monthly performance report, so your site stays fast and current.",
+    },
+    {
+      question: "Where are your clients?",
+      answer:
+        "We work with local and growing businesses across Orange County, Los Angeles and the Inland Empire.",
+    },
+    {
+      question: "How do we get started?",
+      answer:
+        "Send us a message through the form below. Mayra reads every inquiry herself and replies within 1–3 business days to set up a short intro call.",
+    },
+  ] satisfies FaqItem[],
 };
 
 /* ---------- Contact ---------- */
 
 export const contact = {
-  title: "Contact us",
+  eyebrow: "Contact",
+  /** Big headline. The accent part shows in periwinkle. */
+  title: "Let's build what",
+  titleAccent: "your business needs next.",
   intro: "Tell us about your project, and we'll get back to you within 1–3 business days.",
   nextStepsTitle: "What happens next",
   nextSteps: [
@@ -202,4 +274,7 @@ export const contact = {
 
 export const footer = {
   agencyLine: hero.tagline,
+  /** Column headings above the footer links. */
+  columns: { pages: "Pages", connect: "Connect", contact: "Contact" },
+  wordmark: hero.wordmark,
 };

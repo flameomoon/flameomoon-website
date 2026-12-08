@@ -4,10 +4,12 @@ import type { MouseEvent, ReactNode } from "react";
 import { Button } from "./Button";
 
 type StartProjectButtonProps = {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "link";
   size?: "md" | "lg";
   fullWidth?: boolean;
   className?: string;
+  /** Needed when the button shows only an icon. */
+  "aria-label"?: string;
   children?: ReactNode;
   /** Called before scrolling, for example to close the menu. */
   onNavigate?: () => void;

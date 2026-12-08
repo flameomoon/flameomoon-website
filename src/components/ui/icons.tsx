@@ -63,3 +63,19 @@ export function CloseIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function CornerDownRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 3v7a3 3 0 003 3h8M12 9l4 4-4 4" />
+    </Icon>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10 4v12M4 10h12" />
+    </Icon>
+  );
+}

@@ -10,17 +10,24 @@ type WorkCardProps = {
 };
 
 /**
- * A work card. The whole card links to its case study. The cover fills the card and a dark
- * gradient at the bottom carries the client name and one-line result.
+ * A large work card that links to its case study. The cover fills the card; until a
+ * cover exists, a soft periwinkle glow with contour lines stands in for it.
+ * Top: service tag and number. Bottom: client name, one-line result and an arrow.
  */
 export function WorkCard({ study, number }: WorkCardProps) {
   return (
     <Link href={`/work/${study.slug}`} className={styles.card}>
       {study.cover ? (
-        <Image src={study.cover} alt="" fill sizes="(min-width: 68.75rem) 24rem, 20rem" className={styles.cover} />
+        <Image
+          src={study.cover}
+          alt=""
+          fill
+          sizes="(min-width: 68.75rem) 70rem, 100vw"
+          className={styles.cover}
+        />
       ) : (
-        <span className={styles.coverLabel} aria-hidden="true">
-          Cover image
+        <span className={styles.placeholder} aria-hidden="true">
+          <span className={styles.placeholderLabel}>Cover image</span>
         </span>
       )}
 
@@ -37,7 +44,7 @@ export function WorkCard({ study, number }: WorkCardProps) {
           <span className={styles.result}>{study.result}</span>
         </span>
         <span className={styles.arrow} aria-hidden="true">
-          <ArrowRightIcon strokeWidth={2} />
+          <ArrowRightIcon size={22} />
         </span>
       </span>
     </Link>

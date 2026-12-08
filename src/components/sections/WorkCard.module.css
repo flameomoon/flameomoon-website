@@ -1,51 +1,82 @@
+/*
+  Large work card (used in the stacked Selected work list).
+  Cover image fills the card; a dark gradient at the bottom keeps the text readable.
+*/
+
 .card {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 23.75rem;
-  padding: var(--space-4);
+  height: clamp(24rem, 68svh, 40rem);
+  padding: var(--space-5);
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-raised);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
+  /* Lifts each card off the one beneath it in the stack. */
+  box-shadow: 0 -1.5rem 3rem rgb(0 0 0 / 0.55);
 }
 
-/* Dark gradient at the bottom so the text stays readable over any cover. */
 .card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(14 14 14 / 0.92) 0%, rgb(14 14 14 / 0) 55%);
+  background: linear-gradient(to top, rgb(14 14 14 / 0.9) 0%, rgb(14 14 14 / 0) 50%);
   pointer-events: none;
 }
 
 .cover {
   z-index: -2;
   object-fit: cover;
-  transition: transform 400ms var(--ease);
+  transition: transform 600ms var(--ease-out);
 }
 
 .card:hover .cover {
   transform: scale(1.03);
 }
 
-.coverLabel {
+/* Stand-in until a cover image exists: periwinkle glow with faint contour lines. */
+.placeholder {
   position: absolute;
   inset: 0;
   z-index: -2;
   display: flex;
   align-items: center;
   justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 30%, rgb(132 164 250 / 0.18), transparent 70%),
+    var(--color-surface-raised);
+}
+
+.placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background: var(--color-accent);
+  -webkit-mask-image: url("../../assets/topo-lines.svg");
+  mask-image: url("../../assets/topo-lines.svg");
+  -webkit-mask-size: 61.25rem 30.625rem;
+  mask-size: 61.25rem 30.625rem;
+}
+
+.placeholderLabel {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
   color: var(--color-text-muted);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
+
+/* ---------- Top row ---------- */
 
 .top {
   display: flex;
@@ -56,44 +87,53 @@
 .tag {
   display: flex;
   align-items: center;
-  height: 1.75rem;
-  padding: 0 var(--space-3);
-  border: 1px solid rgb(242 242 242 / 0.4);
+  height: 2rem;
+  padding: 0 var(--space-4);
+  border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: var(--radius-full);
-  background: rgb(14 14 14 / 0.4);
+  background: rgb(14 14 14 / 0.45);
+  backdrop-filter: blur(8px);
   font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 .number {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
+  color: var(--color-text-soft);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
 }
+
+/* ---------- Bottom row ---------- */
 
 .bottom {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .client {
   font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  line-height: 1.2;
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
 }
 
 .result {
+  max-width: 32rem;
   color: var(--color-text-soft);
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  font-size: var(--text-base);
 }
 
 .arrow {
@@ -101,21 +141,34 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-full);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  transition: transform var(--duration) var(--ease);
+  color: var(--color-accent);
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
 }
 
 .card:hover .arrow {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   transform: translateX(3px);
+}
+
+.card:focus-visible {
+  outline-offset: 4px;
 }
 
 @media (min-width: 68.75rem) {
   .card {
-    height: 27.5rem;
-    padding: var(--space-5);
+    padding: var(--space-8);
+  }
+
+  .arrow {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 }

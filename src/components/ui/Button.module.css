@@ -58,3 +58,33 @@
 .ghost:hover {
   color: var(--color-accent);
 }
+
+/* Text link with an underline and arrow, used for the hero actions. */
+.link {
+  min-height: var(--tap-min);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px 0 var(--color-border-strong);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  transition:
+    color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.link svg {
+  transition: transform var(--duration) var(--ease);
+}
+
+.link:hover {
+  color: var(--color-accent);
+  box-shadow: inset 0 -1px 0 var(--color-accent);
+}
+
+.link:hover svg {
+  transform: translateX(3px);
+}

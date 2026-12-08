@@ -1,0 +1,24 @@
+/*
+  Word-by-word light-up, tied to scroll position.
+  --p is the word's position in the line (0 = first word, 1 = last word):
+  later words start and finish a little later.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      animation: light linear both;
+      animation-timeline: view();
+      animation-range-start: cover calc(8% + var(--p) * 22%);
+      animation-range-end: cover calc(22% + var(--p) * 22%);
+    }
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

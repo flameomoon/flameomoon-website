@@ -1,4 +1,4 @@
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 
 /*
   Fonts. The only place fonts are loaded.
@@ -9,9 +9,10 @@ import { Inter, Space_Grotesk } from "next/font/google";
   Keep the `variable` names; src/styles/tokens.css reads them.
 */
 
-export const displayFont = Space_Grotesk({
+// Headings and the big hero wordmark.
+export const displayFont = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["500", "600", "700"],
   variable: "--font-display-loaded",
   display: "swap",
 });

@@ -1,98 +1,183 @@
+/*
+  Hero, laid out like a poster:
+  1. headline + actions (left) and supporting line (right, from tablet width)
+  2. a row of service labels joined by hairlines
+  3. the giant wordmark across the bottom
+*/
+
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
   display: flex;
-  align-items: center;
-  min-height: 36rem;
   /* Fill the first screen under the header, up to a comfortable cap. */
-  min-height: min(calc(100svh - var(--header-height)), 44rem);
-  padding-block: var(--space-12);
+  min-height: min(calc(100svh - var(--header-height)), 52rem);
+  padding-block: var(--space-10) var(--space-6);
 }
 
 .inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--space-10);
 }
 
-.brand {
+/* ---------- 1. Headline, actions, supporting line ---------- */
+
+.top {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--space-6);
 }
 
-.tagline {
-  max-width: 16em;
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.headline {
+  max-width: 13em;
   font-family: var(--font-display);
-  font-size: var(--text-tagline);
+  font-size: var(--text-hero);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
   text-wrap: balance;
-}
-
-.subline {
-  max-width: 36rem;
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
-  text-wrap: pretty;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-8);
 }
 
+.subline {
+  max-width: 24rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  text-wrap: pretty;
+}
+
+/* ---------- 2. Service labels ---------- */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  /* Pushes the labels and wordmark to the bottom of the first screen. */
+  margin-top: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plus {
+  color: var(--color-accent-warm);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+/* ---------- 3. Wordmark ---------- */
+
+.wordmark {
+  margin-top: calc(var(--space-6) * -1);
+  color: var(--color-text);
+}
+
+/* ---------- Tablet and up ---------- */
+
 @media (min-width: 48rem) {
-  .inner {
-    gap: var(--space-8);
+  .hero {
+    padding-block: var(--space-16) var(--space-8);
   }
 
-  .brand {
+  .top {
     flex-direction: row;
-    align-items: center;
-    gap: var(--space-8);
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-10);
+  }
+
+  .subline {
+    max-width: 20rem;
+    padding-top: var(--space-2);
+  }
+
+  /* One row: + LABEL ——— + LABEL ——— + LABEL ——— + LABEL */
+  .services {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .service {
+    flex: 1;
+    gap: var(--space-3);
+  }
+
+  .service::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-left: var(--space-1);
+    background: var(--color-border-strong);
+  }
+
+  .service:last-child {
+    flex: none;
+  }
+
+  .service:last-child::after {
+    content: none;
   }
 }
 
 @media (min-width: 68.75rem) {
-  .inner {
-    gap: var(--space-10);
-  }
-
-  .brand {
-    gap: var(--space-12);
+  .subline {
+    max-width: 22rem;
   }
 }
 
 /*
   Topographic texture: one layer of contour lines that drifts slowly sideways.
   The lines are a seamless tile used as a mask, so the color comes from the
-  gradient behind them (orange to periwinkle). The whole layer then fades out
-  to the page color with a radial mask, so it only shows on one side of the hero.
+  gradient behind them: mostly periwinkle, warming to orange at one corner.
+  The whole layer then fades out to the page color with a radial mask.
 
   Tune it here:
   --topo-opacity  how strong the lines are
   --topo-fade     where the lines show and how they fade (radial mask)
+  --topo-gradient how much of the lines are blue vs orange
   --topo-tile-w/h size of the repeating tile (2:1)
 */
 .topo {
   --topo-tile-w: 38.75rem; /* 620px */
   --topo-tile-h: 19.375rem;
-  --topo-opacity: 0.72;
+  --topo-opacity: 0.8;
   --topo-fade: radial-gradient(
-    ellipse 110% 52% at 72% 74%,
+    ellipse 110% 52% at 72% 60%,
     #000 0%,
     rgb(0 0 0 / 0.6) 45%,
     transparent 82%
   );
+  /* Periwinkle for most of the lines, orange only toward the lower right. */
   --topo-gradient: linear-gradient(
-    120deg,
-    var(--color-topo-start) 35%,
-    var(--color-topo-end) 85%
+    160deg,
+    var(--color-topo-end) 58%,
+    var(--color-topo-start) 100%
   );
 
   position: absolute;
@@ -129,21 +214,21 @@
   }
 }
 
-/* Tablet and desktop: the lines sit to the right of the tagline. */
+/* Tablet and desktop: the lines sit to the right, behind the supporting line. */
 @media (min-width: 48rem) {
   .topo {
     --topo-tile-w: 61.25rem; /* 980px */
     --topo-tile-h: 30.625rem;
     --topo-fade: radial-gradient(
-      ellipse 60% 75% at 74% 50%,
+      ellipse 60% 70% at 74% 42%,
       #000 0%,
       rgb(0 0 0 / 0.6) 45%,
       transparent 80%
     );
     --topo-gradient: linear-gradient(
       105deg,
-      var(--color-topo-start) 42%,
-      var(--color-topo-end) 88%
+      var(--color-topo-end) 64%,
+      var(--color-topo-start) 100%
     );
   }
 }
@@ -156,5 +241,47 @@
 @media (prefers-reduced-motion: reduce) {
   .topo::before {
     animation-name: none;
+  }
+}
+
+/*
+  Page-load entrance: headline, actions, supporting line and service labels
+  rise in one after another, then the wordmark slides up from below.
+  base.css flattens these for visitors who prefer reduced motion.
+*/
+.headline,
+.actions,
+.subline,
+.services {
+  animation: hero-rise var(--reveal-duration) var(--ease-out) both;
+}
+
+.actions {
+  animation-delay: 120ms;
+}
+
+.subline {
+  animation-delay: 220ms;
+}
+
+.services {
+  animation-delay: 320ms;
+}
+
+.wordmark {
+  animation: hero-wordmark 1.2s var(--ease-out) 380ms both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes hero-wordmark {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
   }
 }

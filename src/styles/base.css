@@ -70,6 +70,23 @@ svg {
   top: var(--space-4);
 }
 
+/*
+  Scroll reveal (see src/lib/reveal.ts and RevealObserver).
+  Only active once RevealObserver adds `motion` to <html>, so without JavaScript,
+  or with reduced motion, everything stays visible.
+*/
+html.motion [data-reveal="fade"] {
+  transition:
+    opacity var(--reveal-duration) var(--ease-out),
+    transform var(--reveal-duration) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--reveal-stagger));
+}
+
+html.motion [data-reveal="fade"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -79,6 +96,8 @@ svg {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

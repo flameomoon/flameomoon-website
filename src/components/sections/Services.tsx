@@ -2,36 +2,31 @@
 
 import { useId, useState } from "react";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { ChevronDownIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, CornerDownRightIcon, PlusIcon } from "@/components/ui/icons";
 import { StartProjectButton } from "@/components/ui/StartProjectButton";
 import type { Service } from "@/content/home";
+import { reveal } from "@/lib/reveal";
 import styles from "./Services.module.css";
 
 type ServicesProps = {
   title: string;
-  /** Short list of specialties shown under the heading. */
-  specialties?: string[];
   items: Service[];
 };
 
 /**
- * Services. Phones and tablets: an accordion with one item open at a time.
- * Desktop: the same items as a list, with the open one shown in a panel beside it.
+ * Services: a stack of big all-caps rows. One row is open at a time; the open row
+ * shows its description and a "Let's get started" link, with the "What we do"
+ * list beside it from tablet width. Closed rows are dimmed until hovered.
  */
-export function Services({ title, specialties = [], items }: ServicesProps) {
+export function Services({ title, items }: ServicesProps) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 
   return (
-    <Section id="services" labelledBy="services-title">
-      <SectionHeading id="services-title">{title}</SectionHeading>
-      {specialties.length > 0 && (
-        <ul className={styles.specialties} aria-label="Specialties">
-          {specialties.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      )}
+    <Section id="services" labelledBy="services-title" bordered={false}>
+      <SectionHeading id="services-title" variant="eyebrow">
+        {title}
+      </SectionHeading>
 
       <div className={styles.list}>
         {items.map((service, i) => {
@@ -39,7 +34,7 @@ export function Services({ title, specialties = [], items }: ServicesProps) {
           const buttonId = `${baseId}-button-${i}`;
           const panelId = `${baseId}-panel-${i}`;
           return (
-            <div key={service.name} className={styles.item}>
+            <div key={service.name} className={styles.item} {...reveal(i)}>
               <h3 className={styles.heading}>
                 <button
                   id={buttonId}
@@ -49,8 +44,9 @@ export function Services({ title, specialties = [], items }: ServicesProps) {
                   aria-controls={panelId}
                   onClick={() => setOpen(i)}
                 >
-                  {service.name}
-                  <ChevronDownIcon className={styles.chevron} />
+                  <CornerDownRightIcon size={22} className={styles.corner} />
+                  <span className={styles.name}>{service.name}</span>
+                  <PlusIcon size={22} className={styles.toggle} />
                 </button>
               </h3>
 
@@ -61,17 +57,22 @@ export function Services({ title, specialties = [], items }: ServicesProps) {
                 className={styles.panel}
                 hidden={!isOpen}
               >
-                <p className={styles.panelTitle} aria-hidden="true">
-                  {service.name}
-                </p>
-                <p className={styles.description}>{service.description}</p>
-                <p className={styles.label}>Deliverables</p>
-                <ul className={styles.deliverables}>
-                  {service.deliverables.map((item, j) => (
-                    <li key={j}>{item}</li>
-                  ))}
-                </ul>
-                <StartProjectButton variant="ghost" className={styles.cta} />
+                <div className={styles.main}>
+                  <p className={styles.description}>{service.description}</p>
+                  <StartProjectButton variant="link">
+                    Let&apos;s get started
+                    <ArrowRightIcon size={16} />
+                  </StartProjectButton>
+                </div>
+
+                <div className={styles.aside}>
+                  <p className={styles.label}>What we do</p>
+                  <ul className={styles.deliverables}>
+                    {service.deliverables.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           );

@@ -24,3 +24,32 @@
     padding-block: var(--space-16);
   }
 }
+
+/* Eyebrow heading: "—— + SERVICES + ——", centered between hairlines. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+@media (min-width: 68.75rem) {
+  .eyebrow {
+    margin-bottom: var(--space-12);
+  }
+}

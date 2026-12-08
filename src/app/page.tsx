@@ -1,5 +1,6 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { SelectedWork } from "@/components/sections/SelectedWork";
@@ -10,6 +11,7 @@ import {
   about,
   caseStudies,
   contact,
+  faq,
   hero,
   process,
   services,
@@ -24,10 +26,11 @@ export default function HomePage() {
       <Hero content={hero} />
       {trustedBy.clients.length > 0 && <TrustedBy content={trustedBy} />}
       <SelectedWork title={work.title} studies={caseStudies} />
-      <Services title={services.title} specialties={services.specialties} items={services.items} />
-      <Process title={process.title} steps={process.steps} />
-      <About title={about.title} story={about.story} founder={about.founder} />
+      <Services title={services.title} items={services.items} />
+      <Process content={process} />
+      <About content={about} />
       <Testimonials title={testimonials.title} items={testimonials.items} />
+      <Faq content={faq} />
       <Contact content={contact} />
     </>
   );

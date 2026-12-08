@@ -38,7 +38,9 @@ Components use design tokens (`var(--color-accent)` and so on), never raw colors
 
 Built: project foundation, design tokens, header with full-screen menu, desktop side navigation, footer, and every home page section from the wireframes (hero, Trusted by, Selected work carousel, Services accordion, Process, About and team, Testimonials, Contact form), plus case study pages at `/work/<slug>`.
 
-Still to do: real content for every bracketed placeholder, sending the contact form, Google Tag Manager and Search Console setup, privacy page.
+Hero and Trusted by follow a poster-style layout (big headline, text-link actions, service labels, full-width wordmark; Trusted by as cards with an invite card). Services are big all-caps rows that open into a "What we do" list, under a "+ SERVICES +" eyebrow heading (`SectionHeading variant="eyebrow"`). The footer has Pages / Connect / Contact columns and the shared `Wordmark` under a periwinkle mountain range (`Mountains`). Process is now "Our approach": a rounded card with a big statement over faint contour lines, then four numbered steps. Contact opens with a centered "+ CONTACT +" label and big headline above the form. Selected work is a stack of large sticky cards. About is a founder card beside the story. A new FAQ section (drafted answers, marked DRAFT in `src/content/home.ts`) sits before Contact. Testimonials stay hidden until real quotes are added. Motion: content fades up as it scrolls in (`reveal()` in `src/lib/reveal.ts`, run by `RevealObserver`), big statements light up word by word (`LitWords`, pure CSS), the hero eases in on load and the footer mountains trace themselves in. All of it is skipped for visitors who prefer reduced motion. Display font is Outfit; periwinkle is the main accent and orange is used sparingly.
+
+Still to do: real content for every bracketed placeholder (case studies and covers, founder photo, testimonials, logo), a review of the drafted FAQ answers, sending the contact form, Google Tag Manager and Search Console setup, privacy page.
 
 ## Notes
 
