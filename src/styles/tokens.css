@@ -76,7 +76,6 @@
   --tap-min: 2.75rem; /* 44px minimum touch target */
   --header-height: 4rem;
   --logo-header-width: 6rem;
-  --sidenav-width: 0rem; /* becomes 12rem at desktop width, see below */
 
   /* Shape */
   --radius-sm: 0.5rem;
@@ -105,12 +104,5 @@
 @media (min-width: 68.75rem) {
   :root {
     --header-height: 5rem;
-  }
-}
-
-/* Desktop: the page navigation moves to a fixed side rail. */
-@media (min-width: 68.75rem) {
-  :root {
-    --sidenav-width: 12rem;
   }
 }

@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
 import { MenuIcon } from "@/components/ui/icons";
@@ -10,61 +9,41 @@ import { StartProjectButton } from "@/components/ui/StartProjectButton";
 import { site } from "@/config/site";
 import styles from "./Header.module.css";
 import { MenuOverlay } from "./MenuOverlay";
+import { PageNav } from "./PageNav";
 
 /**
- * Sticky header. On phones and tablets it shows the "Start a project" button and a menu button.
- * From desktop width the menu button disappears and the side navigation (SideNav) takes over.
- * The small logo appears only after the hero (which carries a large logo) scrolls out of view.
+ * Sticky header: logo on the left, "Start a project" on the right.
+ * Phones and tablets: a menu button opens the full-screen menu.
+ * Desktop: the page links (PageNav) sit in the middle and the menu button goes away.
  */
 export function Header() {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logoVisible, setLogoVisible] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-
-  useEffect(() => {
-    const hero = document.getElementById("hero");
-    if (!hero) {
-      setLogoVisible(true); // pages without a hero always show the logo
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => setLogoVisible(!entry.isIntersecting), {
-      threshold: 0,
-    });
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [pathname]);
 
   return (
     <>
       <header className={styles.header}>
         <Container className={styles.inner}>
-          <Link
-            href="/"
-            className={styles.logoLink}
-            data-visible={logoVisible}
-            aria-label={`${site.name} home`}
-            aria-hidden={!logoVisible}
-            tabIndex={logoVisible ? 0 : -1}
-          >
+          <Link href="/" className={styles.logoLink} aria-label={`${site.name} home`}>
             <Logo variant="header" />
           </Link>
 
+          <PageNav />
 
-          <div className={styles.spacer} />
+          <div className={styles.actions}>
+            <StartProjectButton className={styles.cta} />
 
-          <StartProjectButton className={styles.cta} />
-
-          <button
-            type="button"
-            className={styles.menuButton}
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <MenuIcon />
-          </button>
+            <button
+              type="button"
+              className={styles.menuButton}
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <MenuIcon />
+            </button>
+          </div>
         </Container>
       </header>
 

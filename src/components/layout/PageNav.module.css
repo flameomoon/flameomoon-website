@@ -1,24 +1,18 @@
-.sideNav {
+/* Header page links (desktop only): small all-caps labels with a dot under the current one. */
+
+.nav {
   display: none;
 }
 
 @media (min-width: 68.75rem) {
-  .sideNav {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    width: var(--sidenav-width);
-    padding-left: var(--space-5);
+  .nav {
+    display: block;
   }
 
   .list {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    align-items: center;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -29,12 +23,13 @@
     display: flex;
     align-items: center;
     min-height: var(--tap-min);
-    padding-left: var(--space-4);
+    padding: 0 var(--space-3);
     color: var(--color-text-muted);
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: var(--weight-semibold);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
     text-decoration: none;
+    text-transform: uppercase;
     transition: color var(--duration) var(--ease);
   }
 
@@ -45,12 +40,14 @@
 
   .dot {
     position: absolute;
-    left: 0;
-    width: 0.375rem;
-    height: 0.375rem;
+    bottom: 0.375rem;
+    left: 50%;
+    width: 0.3125rem;
+    height: 0.3125rem;
     border-radius: var(--radius-full);
     background: var(--color-accent);
     opacity: 0;
+    transform: translateX(-50%);
     transition: opacity var(--duration) var(--ease);
   }
 

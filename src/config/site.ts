@@ -11,11 +11,11 @@ export const site = {
   description:
     "FlameoMoon is a web agency building custom websites, mobile apps and SaaS products for local and growing businesses in Orange County, Los Angeles and the Inland Empire.",
 
-  /** Page sections, used by the menu, the footer and (with Home first) the desktop side navigation. */
+  /** Page sections, used by the menu, the footer and the desktop header links (which leave out Contact). */
   nav: [
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
-    { label: "Process", href: "/#process" },
+    { label: "Approach", href: "/#process" },
     { label: "About", href: "/#about" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/#contact" },

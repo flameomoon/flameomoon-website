@@ -4,24 +4,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
-import styles from "./SideNav.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./PageNav.module.css";
 
 const idFromHref = (href: string) => href.split("#")[1] ?? "";
-const items = [site.home, ...site.nav];
+// Contact is left out: the "Start a project" button beside the links already goes there.
+const items = site.nav.filter((item) => idFromHref(item.href) !== "contact");
+
+type PageNavProps = {
+  className?: string;
+};
 
 /**
- * Fixed side navigation for desktop (hidden below 68.75rem, where the header menu is used).
- * The section nearest the top of the screen is marked with an accent dot.
+ * Page links in the header, shown from desktop width (phones and tablets use the menu).
+ * On the home page, the section nearest the top of the screen gets a periwinkle dot.
  */
-export function SideNav() {
+export function PageNav({ className }: PageNavProps) {
   const pathname = usePathname();
-  const [activeId, setActiveId] = useState("hero");
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setActiveId("");
-      return;
-    }
+    setActiveId("");
+    if (pathname !== "/") return;
     const sections = items
       .map((item) => document.getElementById(idFromHref(item.href)))
       .filter((el): el is HTMLElement => el !== null);
@@ -42,7 +46,7 @@ export function SideNav() {
   }, [pathname]);
 
   return (
-    <nav className={styles.sideNav} aria-label="Page sections">
+    <nav className={cx(styles.nav, className)} aria-label="Page sections">
       <ul className={styles.list}>
         {items.map((item) => {
           const active = idFromHref(item.href) === activeId;
@@ -54,8 +58,8 @@ export function SideNav() {
                 data-active={active}
                 aria-current={active ? "location" : undefined}
               >
-                <span className={styles.dot} aria-hidden="true" />
                 {item.label}
+                <span className={styles.dot} aria-hidden="true" />
               </Link>
             </li>
           );

@@ -1,41 +1,37 @@
+/*
+  Header: [logo] ......... [Start a project] [menu]
+  Desktop: [logo] [WORK  SERVICES  APPROACH  ABOUT  FAQ] [Start a project]
+  Slightly see-through, so the page shows faintly behind it as you scroll.
+*/
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-height);
-  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+  background: rgb(14 14 14 / 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-4);
   height: 100%;
 }
 
 .logoLink {
   display: flex;
+  flex: none;
   align-items: center;
-  width: 0;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    width var(--duration) var(--ease),
-    opacity var(--duration) var(--ease),
-    margin var(--duration) var(--ease);
 }
 
-.logoLink[data-visible="true"] {
-  width: var(--logo-header-width);
-  margin-right: var(--space-4);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.spacer {
-  flex: 1;
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .header .cta {
@@ -57,6 +53,16 @@
 }
 
 @media (min-width: 68.75rem) {
+  /* Three columns so the links stay centered whatever the logo and button widths. */
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .actions {
+    justify-self: end;
+  }
+
   .menuButton {
     display: none;
   }
